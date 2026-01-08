@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfólio | Mateus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HERO / INTRO -->
+    <header class="hero">
+        <div class="hero-text">
+            <span class="hero-bg"></span>
+            <h1 class="hero-title">Mateus</h1>
+            <p class="hero-subtitle">Motion & Edição</p>
+        </div>
+
+        <div class="hero-video">
+            <iframe src="https://player.vimeo.com/video/1152659598?autoplay=0&loop=1&muted=0" width="100%" height="500"
+                frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+            </iframe>
+        </div>
+    </header>
+
+    <!-- PROJETOS -->
+    <section class="projects-section">
+        <h2>Projetos Selecionados</h2>
+        <p class="subtitle">
+            Trabalhos focados em motion design, edição e identidade visual.
+        </p>
+
+        <div class="projects-grid">
+            <!-- Linha 1: 3 vídeos pequenos -->
+            <div class="project-item show">
+                <video muted loop>
+                    <source src="animacao_logo.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <h3>Motion Logo</h3>
+                    <span>Motion Design</span>
+                </div>
+            </div>
+
+            <div class="project-item show">
+                <video muted loop>
+                    <source src="infografico.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <h3>Vídeo Explicativo</h3>
+                    <span>Motion</span>
+                </div>
+            </div>
+
+            <div class="project-item show">
+                <video muted loop>
+                    <source src="animacao_personagem.mp4" type="video/mp4">
+                </video>
+                <div class="overlay">
+                    <h3>Personagem</h3>
+                    <span>Animação</span>
+                </div>
+            </div>
+
+            <!-- Linha 2: vídeo maior -->
+            <div class="project-item vimeo show large">
+                <div class="vimeo-container">
+                    <iframe src="https://player.vimeo.com/video/1152678318?title=0&byline=0&portrait=0&autoplay=0&muted=0"
+                        frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen>
+                    </iframe>
+                </div>
+                <div class="overlay">
+                    <h3>Projeto Destaque</h3>
+                    <span>Descrição detalhada</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section class="about-section">
+        <div class="about-card">
+            <span class="about-line"></span>
+
+            <h2>Sobre mim</h2>
+
+            <p>
+                Sou editor de vídeo e motion designer focado em criar conteúdos modernos,
+                dinâmicos e profissionais. Meu objetivo é transformar ideias em vídeos
+                que comuniquem com clareza, impacto visual e identidade.
+            </p>
+
+            <p class="about-highlight">
+                Motion design • Edição criativa • Identidade visual
+            </p>
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="services">
+        <h2>Serviços</h2>
+        <div class="services-grid">
+            <div class="service-card">Edição de vídeos</div>
+            <div class="service-card">Motion Design</div>
+            <div class="service-card">Vídeos institucionais</div>
+        </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="contact">
+        <h2>Contato</h2>
+        <div class="contact-links">
+            <a href="https://www.instagram.com/mateus.brc_/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span>@mateus.brc_</span>
+            </a>•
+            <a href="mateusbarbaresco2009@gmail.com" class="contact-item">
+                <span>mateusbarbaresco2009@email.com</span>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 • Mateus</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            /* ===== ANIMAÇÃO DE ENTRADA ===== */
+            const items = document.querySelectorAll('.project-item, .about-card');
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            items.forEach(item => observer.observe(item));
+
+            /* ===== HOVER PLAY DOS VÍDEOS LOCAIS ===== */
+            document.querySelectorAll('.project-item video').forEach(video => {
+                video.pause();
+                video.currentTime = 0;
+            });
+
+            document.querySelectorAll('.project-item').forEach(item => {
+                const video = item.querySelector('video');
+                if (video) {
+                    item.addEventListener('mouseenter', () => {
+                        video.play();
+                    });
+
+                    item.addEventListener('mouseleave', () => {
+                        video.pause();
+                        video.currentTime = 0;
+                    });
+                }
+            });
+
+        });
+    </script>
+
+</body>
+
+</html>

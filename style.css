@@ -1,0 +1,339 @@
+/* RESET PADRÃO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background: #0f0f0f;
+    color: #fff;
+    line-height: 1.6;
+}
+
+/* HERO */
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #1e1e1e, #111);
+}
+
+.hero-title {
+    font-size: 3rem;
+    animation: fadeUp 1s ease forwards;
+    font-style: oblique;
+}
+
+.hero-subtitle {
+    color: #aaa;
+    margin-top: 8px;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.3s;
+    font-style: oblique;
+}
+
+.hero-video {
+    margin-top: 50px;
+    max-width: 900px;
+    margin-inline: auto;
+    animation: fadeUp 1s ease forwards;
+    animation-delay: 0.6s;
+    border-radius: 20px;
+}
+
+.hero-video iframe,
+.hero-video video {
+    width: 100%;
+    height: 500px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.hero-text {
+    position: relative;
+    display: inline-block;
+    padding: 20px 40px;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center,
+            rgba(27, 94, 165, 0.575),
+            transparent 1000%);
+    filter: blur(50px);
+    z-index: 0;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+.hero-title,
+.hero-subtitle {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.6; }
+}
+
+/* SECTIONS */
+section {
+    padding: 80px 20px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-bottom: 50px;
+}
+
+/* PROJETOS */
+.projects-section {
+    text-align: center;
+    font-style: oblique;
+}
+
+/* Grid adaptado: primeira linha 3 itens, segunda linha 1 grande */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 40px;
+}
+
+/* VÍDEOS LOCAIS PEQUENOS */
+.project-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #000;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+.project-item video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.project-item:hover video {
+    transform: scale(1.05);
+}
+
+/* VÍDEO VIMEO */
+.project-item.vimeo {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+/* VÍDEO VIMEO DESTAQUE */
+.project-item.vimeo.large {
+    grid-column: 1 / -1; /* ocupa toda a linha */
+    height: 500px; /* mesma altura do hero */
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    overflow: hidden;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+.project-item.vimeo.large .vimeo-container {
+    position: relative;
+    width: 100%;
+    height: 100%; /* altura completa */
+    padding-bottom: 0; /* sem padding para hero style */
+}
+
+.project-item.vimeo.large iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    transition: transform 0.6s ease;
+}
+
+.project-item.vimeo.large:hover iframe {
+    transform: scale(1.03);
+}
+
+.project-item.vimeo.large .overlay {
+    display: none;
+}
+
+
+/* Overlay não bloqueia clique */
+.project-item .overlay {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.project-item:hover .overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-item .overlay h3 {
+    font-size: 1.4rem;
+}
+
+.project-item .overlay span {
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+/* Overlay decorativo */
+.project-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top,
+            rgba(109, 108, 108, 0.644),
+            rgba(0, 0, 0, 0.1));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.project-item:hover::after {
+    opacity: 1;
+}
+
+.project-item.vimeo.large::after {
+    display: none;
+}
+
+.project-item.show,
+.project-item.vimeo.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ABOUT */
+.about-section {
+    padding: 100px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.about-card {
+    position: relative;
+    max-width: 800px;
+    background: linear-gradient(135deg, #1a1a1a, #121212);
+    padding: 60px;
+    border-radius: 24px;
+    box-shadow: 0 30px 60px rgba(65, 65, 65, 0.6);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.about-card.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.about-line {
+    position: absolute;
+    top: 0;
+    left: 40px;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #4da3ff, transparent);
+    border-radius: 10px;
+}
+
+.about-card h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+.about-card p {
+    color: #ccc;
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.about-highlight {
+    margin-top: 30px;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #4da3ff;
+}
+
+/* SERVICES */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+.services {
+    text-align: center;
+    font-style: oblique;
+}
+
+.service-card {
+    background: #414141;
+    padding: 30px;
+    border-radius: 14px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover {
+    transform: scale(1.06);
+}
+
+/* CONTACT */
+a {
+    color: #4da3ff;
+    text-decoration: none;
+}
+
+.contact {
+    text-align: center;
+    font-style: oblique;
+}
+
+.contact h2 {
+    text-align: center;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: #777;
+}
+
+/* ANIMAÇÃO */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
